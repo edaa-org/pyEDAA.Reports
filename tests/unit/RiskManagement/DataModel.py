@@ -72,7 +72,7 @@ class Enumerations(Testcase):
 		self.assertEqual([1, 2, 3, 4], [impact.Rank for impact in Impact])
 
 	def test_Probability_Value(self) -> None:
-		"""A probability's value is its number; the rank is data of the member, not part of the value."""
+		"""A probability's value is its rank."""
 		self.assertEqual(3, Probability.High.value)
 		self.assertIs(Probability.High, Probability(3))
 
