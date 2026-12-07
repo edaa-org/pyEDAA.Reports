@@ -70,6 +70,12 @@ class Kinds(Testcase):
 		self.assertIs(ItemCategory.Other, ItemKind.Other.Category)
 		self.assertIs(ItemCategory.Other, ItemKind.DEFAULT.Category)
 
+	def test_ItemKind_Value(self) -> None:
+		"""A kind's value is its number; the category is data of the member, not part of the value."""
+		self.assertEqual(17, ItemKind.Type.value)
+		self.assertIs(ItemKind.Type, ItemKind(17))
+		self.assertIs(ItemKind.Other, ItemKind(41))
+
 	def test_ItemCategory_Default(self) -> None:
 		self.assertIs(ItemCategory.Other, ItemCategory.DEFAULT)
 
