@@ -102,16 +102,45 @@ class FormatVersion(StringEnum):
 	Version of the JaCoCo XML format: the version of the DTD, whose public identifier a report states.
 	"""
 
-	Version1_1 = "1.1"  #: Format 1.1, public identifier ``-//JACOCO//DTD Report 1.1//EN``.
+	_schema: str  #: The XML schema a report of this version is validated against.
+
+	def __new__(cls, value: str, schema: str) -> Self:
+		"""
+		Create a member from its value and its schema.
+
+		:param value:  The member's value.
+		:param schema: The file name of the XML schema a report of this version is validated against.
+		:returns:      The member.
+		"""
+		member =         str.__new__(cls, value)
+		member._value_ = value
+		member._schema = schema
+
+		return member
+
+	Version1_1 = "1.1", "JaCoCo-1.1.xsd"  #: Format 1.1, public identifier ``-//JACOCO//DTD Report 1.1//EN``.
+
+	@readonly
+	def Schema(self) -> str:
+		"""
+		Read-only property to access the file name of the XML schema a report of this version is validated against
+		(:attr:`_schema`).
+
+		:returns: The schema's file name in :mod:`pyEDAA.Reports.Resources`.
+		"""
+		return self._schema
 
 
 # A class with a property named like a class - ``FormatVersion`` - can't name that class in the annotation of a field:
 # the class body's namespace, where annotations are evaluated, binds the name to the property.
 _FormatVersion = FormatVersion
 
-SCHEMAS: dict[FormatVersion, str] = {
-	FormatVersion.Version1_1: "JaCoCo-1.1.xsd"
-}  #: Per format version, the XML schema a report of that version is validated against.
+SCHEMAS: dict[FormatVersion, str] = {version: version.Schema for version in FormatVersion}
+"""
+Per format version, the XML schema a report of that version is validated against.
+
+Built from :attr:`FormatVersion.Schema`.
+"""
 
 
 @export
@@ -1244,7 +1273,7 @@ class Document(cc_Document, Report):
 	def Analyze(self) -> None:
 		"""
 		Parse the XML file, read the format version from the DTD's public identifier, and validate the file against the
-		XML schema of that version (:data:`SCHEMAS`).
+		XML schema of that version (:attr:`FormatVersion.Schema`).
 
 		:raises CodeCoverageError: If the file doesn't exist.
 		:raises CodeCoverageError: If the file can't be read.
@@ -1284,7 +1313,7 @@ class Document(cc_Document, Report):
 				raise ex
 
 			formatVersion = FormatVersion(match[1])
-			schemaFile = SCHEMAS[formatVersion]
+			schemaFile =    formatVersion.Schema
 			try:
 				schemaResourceFile = getResourceFile(Resources, schemaFile)
 			except ToolingException as ex:
