@@ -53,7 +53,7 @@ from __future__            import annotations
 
 from datetime              import datetime
 from enum                  import Enum
-from typing                import Any, Callable, ClassVar, Generator, Hashable, Iterable, Mapping, Optional as Nullable
+from typing                import Any, Callable, Generator, Hashable, Iterable, Mapping, Optional as Nullable, Self
 
 from pyTooling.Common      import getFullyQualifiedName
 from pyTooling.DataModel   import KeyValuePairsMixin
@@ -116,26 +116,35 @@ class Probability(Enum):
 	The probability of a risk to occur.
 	"""
 
-	Low =      1  #: Identified, but sleeping.
-	Medium =   2  #: Likely to occur soon.
-	High =     3  #: Very likely to occur.
-	Occurred = 4  #: Occurred: the risk is active and causes heavy effects.
+	_rank: int  #: The probability's rank on its ordinal scale.
 
-	__RANKS: ClassVar[dict[int, int]] = {
-		Low:      1,
-		Medium:   2,
-		High:     3,
-		Occurred: 4,
-	}  #: The rank of each probability, by the probability's value.
+	def __new__(cls, value: int, rank: int) -> Self:
+		"""
+		Create a member from its value and its rank.
+
+		:param value: The member's value.
+		:param rank:  The probability's rank on its ordinal scale.
+		:returns:     The member.
+		"""
+		member =         object.__new__(cls)
+		member._value_ = value
+		member._rank =   rank
+
+		return member
+
+	Low =      1, 1  #: Identified, but sleeping.
+	Medium =   2, 2  #: Likely to occur soon.
+	High =     3, 3  #: Very likely to occur.
+	Occurred = 4, 4  #: Occurred: the risk is active and causes heavy effects.
 
 	@readonly
 	def Rank(self) -> int:
 		"""
-		Read-only property to return the probability's rank on its ordinal scale.
+		Read-only property to access the probability's rank on its ordinal scale (:attr:`_rank`).
 
 		:returns: The rank in range 1..4; ``1`` is the lowest probability.
 		"""
-		return self.__RANKS[self.value]
+		return self._rank
 
 
 @export
@@ -144,26 +153,35 @@ class Impact(Enum):
 	The impact of a risk, if it occurs, as the delay it causes.
 	"""
 
-	Low =      1  #: A delay of a few days.
-	Medium =   2  #: A delay of multiple days.
-	High =     3  #: A delay of a few weeks.
-	Critical = 4  #: A delay of multiple weeks.
+	_rank: int  #: The impact's rank on its ordinal scale.
 
-	__RANKS: ClassVar[dict[int, int]] = {
-		Low:      1,
-		Medium:   2,
-		High:     3,
-		Critical: 4,
-	}  #: The rank of each impact, by the impact's value.
+	def __new__(cls, value: int, rank: int) -> Self:
+		"""
+		Create a member from its value and its rank.
+
+		:param value: The member's value.
+		:param rank:  The impact's rank on its ordinal scale.
+		:returns:     The member.
+		"""
+		member =         object.__new__(cls)
+		member._value_ = value
+		member._rank =   rank
+
+		return member
+
+	Low =      1, 1  #: A delay of a few days.
+	Medium =   2, 2  #: A delay of multiple days.
+	High =     3, 3  #: A delay of a few weeks.
+	Critical = 4, 4  #: A delay of multiple weeks.
 
 	@readonly
 	def Rank(self) -> int:
 		"""
-		Read-only property to return the impact's rank on its ordinal scale.
+		Read-only property to access the impact's rank on its ordinal scale (:attr:`_rank`).
 
 		:returns: The rank in range 1..4; ``1`` is the lowest impact.
 		"""
-		return self.__RANKS[self.value]
+		return self._rank
 
 
 @export
