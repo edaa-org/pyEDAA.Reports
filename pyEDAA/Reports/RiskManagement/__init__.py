@@ -53,7 +53,7 @@ from __future__            import annotations
 
 from datetime              import datetime
 from enum                  import Enum
-from typing                import Any, Callable, ClassVar, Generator, Hashable, Iterable, Mapping, Optional as Nullable
+from typing                import Any, Callable, Generator, Hashable, Iterable, Mapping, Optional as Nullable
 
 from pyTooling.Common      import getFullyQualifiedName
 from pyTooling.DataModel   import KeyValuePairsMixin
@@ -121,21 +121,14 @@ class Probability(Enum):
 	High =     3  #: Very likely to occur.
 	Occurred = 4  #: Occurred: the risk is active and causes heavy effects.
 
-	__RANKS: ClassVar[dict[int, int]] = {
-		Low:      1,
-		Medium:   2,
-		High:     3,
-		Occurred: 4,
-	}  #: The rank of each probability, by the probability's value.
-
 	@readonly
 	def Rank(self) -> int:
 		"""
-		Read-only property to return the probability's rank on its ordinal scale.
+		Read-only property to access the probability's rank on its ordinal scale, which is its value.
 
 		:returns: The rank in range 1..4; ``1`` is the lowest probability.
 		"""
-		return self.__RANKS[self.value]
+		return self._value_
 
 
 @export
@@ -149,21 +142,14 @@ class Impact(Enum):
 	High =     3  #: A delay of a few weeks.
 	Critical = 4  #: A delay of multiple weeks.
 
-	__RANKS: ClassVar[dict[int, int]] = {
-		Low:      1,
-		Medium:   2,
-		High:     3,
-		Critical: 4,
-	}  #: The rank of each impact, by the impact's value.
-
 	@readonly
 	def Rank(self) -> int:
 		"""
-		Read-only property to return the impact's rank on its ordinal scale.
+		Read-only property to access the impact's rank on its ordinal scale, which is its value.
 
 		:returns: The rank in range 1..4; ``1`` is the lowest impact.
 		"""
-		return self.__RANKS[self.value]
+		return self._value_
 
 
 @export
