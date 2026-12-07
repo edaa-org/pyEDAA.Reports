@@ -595,6 +595,11 @@ class Schema(Testcase):
 		self.assertEqual({FormatVersion.Version1: "Gcov-1.schema.json", FormatVersion.Version2: "Gcov-2.schema.json"},
 		                 SCHEMAS)
 
+	def test_FormatVersion_Schema(self) -> None:
+		"""The schema is data of the member; the value stays the version number."""
+		self.assertEqual("Gcov-2.schema.json", FormatVersion.Version2.Schema)
+		self.assertIs(FormatVersion.Version2, FormatVersion(2))
+
 	def test_FormatVersion(self) -> None:
 		main = _stream()[1]
 		main["format_version"] = "3"
