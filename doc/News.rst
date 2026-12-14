@@ -17,6 +17,12 @@ Version 1.x (2026)
      its schema, e.g. ``Gcov.FormatVersion.Version2.Schema`` is ``Gcov-2.schema.json``
      (:attr:`pyEDAA.Reports.CodeCoverage.Gcov.FormatVersion.Schema`). The ``SCHEMAS`` dictionaries are built from it.
 
+   .. rubric:: Documentation
+
+   * The documentation is built with pyTooling.Sphinx 1.2: the dependency tables read the license overrides shared by
+     every repository (:gh:`pyTooling/PackageOverrides <pyTooling/PackageOverrides>`); they state every package
+     :file:`doc/Dependency.PackageOverrides.yaml` named, so the file is removed.
+
 .. topic:: :gh:`v1.0.0 - 28.10.2026 <edaa-org/pyEDAA.Reports/releases/v1.0.0>`
 
    Since v0.19.1, the package grew from 74 to 372 classes in 15 to 59 modules, and the testsuite from 161 to 1256
