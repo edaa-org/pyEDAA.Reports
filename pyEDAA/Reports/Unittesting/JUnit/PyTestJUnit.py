@@ -82,6 +82,9 @@ class Testsuite(ju_Testsuite):
 		Convert a test suite of the unified test entity data model to the JUnit specific data model's test suite object
 		adhering to the pyTest JUnit dialect.
 
+		A test case directly in the test suite keeps an empty class name, as pytest writes it for a skipped test
+		module.
+
 		:param testsuite: Test suite from unified data model.
 		:returns:         Test suite from JUnit specific data model (pyTest JUnitdialect).
 		"""

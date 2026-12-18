@@ -545,16 +545,16 @@ class GoTest(TestCase):
 		self.assertEqual("Test suite with id '2' has an empty name.", str(context.exception))
 
 	def test_GoJUnitReport_Unified(self) -> None:
-		"""In the unified data model, a package's test cases are in a test suite named by the whole import path."""
+		"""In the unified data model, a package's test cases are in the test suite named by the whole import path."""
 		junitExampleFile = Path("tests/data/JUnit/pyEDAA.Reports/Go-Test/go-junit-report.xml")
 		summary = GoJUnitReportDocument(junitExampleFile, analyzeAndConvert=True).ToTestsuiteSummary()
 
 		module = "github.com/edaa-org/pyEDAA.Reports/examples/Go/testing"
 		self.assertEqual([f"{module}/counter", f"{module}/stack", f"{module}/version"], list(summary.Testsuites))
 		counter = summary.Testsuites[f"{module}/counter"]
-		self.assertEqual([f"{module}/counter"], list(counter.Testsuites))
-		self.assertEqual(TestsuiteKind.Class, counter.Testsuites[f"{module}/counter"].Kind)
-		self.assertEqual(12, len(counter.Testsuites[f"{module}/counter"].Testcases))
+		self.assertEqual(TestsuiteKind.Logical, counter.Kind)
+		self.assertEqual([], list(counter.Testsuites))
+		self.assertEqual(12, len(counter.Testcases))
 
 	def test_GoJUnitReport_ReadWrite(self) -> None:
 		junitExampleFile = Path("tests/data/JUnit/pyEDAA.Reports/Go-Test/go-junit-report.xml")

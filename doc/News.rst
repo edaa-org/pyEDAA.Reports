@@ -17,6 +17,13 @@ Version 1.x (2026)
      its schema, e.g. ``Gcov.FormatVersion.Version2.Schema`` is ``Gcov-2.schema.json``
      (:attr:`pyEDAA.Reports.CodeCoverage.Gcov.FormatVersion.Schema`). The ``SCHEMAS`` dictionaries are built from it.
 
+   .. rubric:: Bug Fixes
+
+   * :mod:`pyEDAA.Reports.Unittesting.JUnit`: a ``classname`` repeating the test suite's name (OSVVM, Ant, Gradle,
+     GoogleTest, go-junit-report, cargo-nextest) nested the test suite's name below itself in the unified data model;
+     its test cases now belong to the test suite. A Catch2 ``classname`` loses its test suite prefix. Converted back,
+     each ``classname`` is written as read (:ref:`UNITTEST/SpecificDataModel/JUnit/Dialects/Classnames`).
+
    .. rubric:: Documentation
 
    * The documentation is built with pyTooling.Sphinx 1.2: the dependency tables read the license overrides shared by

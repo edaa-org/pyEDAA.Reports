@@ -108,9 +108,11 @@ class Catch2Quirks(ut_TestCase):
 		self.assertNotIn("3 == 4", testcase.Details)
 
 	def test_NamespacedFixture(self) -> None:
-		"""The namespace of a fixture class becomes a test suite in the unified data model."""
+		"""The namespace of a fixture class becomes a test suite; the test suite's name isn't repeated below it."""
 		summary = self._document.ToTestsuiteSummary()
 
-		testsuite = summary.Testsuites["quirks"].Testsuites["quirks"].Testsuites["Namespace"].Testsuites["Fixture"]
+		testsuite = summary.Testsuites["quirks"].Testsuites["Namespace"].Testsuites["Fixture"]
+
+		self.assertNotIn("quirks", summary.Testsuites["quirks"].Testsuites)
 
 		self.assertIn("NamespacedFixture", testsuite.Testcases)

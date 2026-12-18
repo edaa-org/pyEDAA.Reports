@@ -199,16 +199,15 @@ class RustCargo(Testcase):
 		self.assertEqual(timedelta(seconds=0.004), testcase.Duration)
 
 	def test_UnifiedDataModel(self) -> None:
-		"""The class name repeats the test suite's name, so the test cases are one level below a suite of the same name."""
+		"""The class name repeats the test suite's name, so the test cases belong to the test suite itself."""
 		summary = Document(EXAMPLE_FILE, analyzeAndConvert=True).ToTestsuiteSummary()
 		summary.Aggregate()
 
 		testsuite = summary.Testsuites["counter"]
-		testclass = testsuite.Testsuites["counter"]
-		testcase = testclass.Testcases["tests::failing"]
+		testcase =  testsuite.Testcases["tests::failing"]
 
 		self.assertEqual(TestsuiteKind.Logical, testsuite.Kind)
-		self.assertEqual(TestsuiteKind.Class, testclass.Kind)
+		self.assertNotIn("counter", testsuite.Testsuites)
 		self.assertEqual(TestcaseStatus.Failed, testcase.Status)
 		self.assertEqual(datetime(2026, 10, 8, 11, 5, 35, 662000, tzinfo=timezone.utc), testcase.StartTime)
 		self.assertEqual(12, summary.TestcaseCount)

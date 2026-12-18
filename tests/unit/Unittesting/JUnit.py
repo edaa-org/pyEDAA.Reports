@@ -28,20 +28,22 @@
 # SPDX-License-Identifier: Apache-2.0                                                                                  #
 # ==================================================================================================================== #
 #
-from datetime import timedelta, datetime
-from pathlib  import Path
-from textwrap import dedent
-from unittest import TestCase as py_TestCase, mock
+from datetime                                     import timedelta, datetime
+from pathlib                                      import Path
+from textwrap                                     import dedent
+from unittest                                     import TestCase as py_TestCase, mock
 
-from lxml.etree                       import XMLSchemaParseError
+from lxml.etree                                   import XMLSchemaParseError
 
-from pyEDAA.Reports.Unittesting       import TestcaseStatus, TestsuiteStatus, TestsuiteKind, \
-                                             TestsuiteSummary as ut_TestsuiteSummary, Testsuite as ut_Testsuite, \
-                                             Testcase as ut_Testcase
-from pyEDAA.Reports.Unittesting.JUnit import UnittestError, AlreadyInTestsuiteError, DuplicateTestcaseError, Testcase, \
-                                             Testclass, Testsuite, TestsuiteSummary, Document as JUnitDocument
+from pyEDAA.Reports.Unittesting                   import TestcaseStatus, TestsuiteStatus, TestsuiteKind, \
+                                                         TestsuiteSummary as ut_TestsuiteSummary, \
+                                                         Testsuite as ut_Testsuite, Testcase as ut_Testcase
+from pyEDAA.Reports.Unittesting.JUnit             import UnittestError, AlreadyInTestsuiteError, \
+                                                         DuplicateTestcaseError, Testcase, Testclass, Testsuite, \
+                                                         TestsuiteSummary, Document as JUnitDocument
+from pyEDAA.Reports.Unittesting.JUnit.PyTestJUnit import Testsuite as PyTestTestsuite
 
-from .                               import OUTPUT_DIRECTORY
+from .                                            import OUTPUT_DIRECTORY
 
 
 class Instantiation(py_TestCase):
@@ -529,13 +531,25 @@ class Conversion(py_TestCase):
 		self.assertEqual(0, len(ts.Testsuites))
 
 	def test_FromTestsuite_TestcaseWithoutClass(self) -> None:
-		"""A test case directly in the converted test suite becomes a test case without a class."""
+		"""A test case directly in the converted test suite gets the test suite's name as class name."""
 		ts = ut_Testsuite("ts")
 		ut_Testcase("tests.unit.Module", status=TestcaseStatus.Skipped, parent=ts)
 		juTS = Testsuite.FromTestsuite(ts)
 
+		self.assertEqual(0, len(juTS.Testcases))
+		self.assertEqual(["ts"], list(juTS.Testclasses))
+		self.assertIn("tests.unit.Module", juTS.Testclasses["ts"].Testcases)
+		self.assertEqual("ts", juTS.Testclasses["ts"].Testcases["tests.unit.Module"].Classname)
+
+	def test_FromTestsuite_TestcaseWithoutClass_PyTest(self) -> None:
+		"""pyTest-JUnit writes a test case directly in the converted test suite without a class, as pytest does."""
+		ts = ut_Testsuite("pytest")
+		ut_Testcase("tests.unit.Module", status=TestcaseStatus.Skipped, parent=ts)
+		juTS = PyTestTestsuite.FromTestsuite(ts)
+
 		self.assertIn("tests.unit.Module", juTS.Testcases)
 		self.assertEqual(0, juTS.TestclassCount)
+		self.assertEqual("", juTS.Testcases["tests.unit.Module"].Classname)
 
 	def test_FromTestsuiteSummary(self) -> None:
 		tss = ut_TestsuiteSummary("tss")
