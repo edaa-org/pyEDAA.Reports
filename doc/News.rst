@@ -9,7 +9,7 @@ See :gh:`pyEDAA.Reports Release Pages <edaa-org/pyEDAA.Reports/releases>` for de
 Version 1.x (2026)
 ******************
 
-.. topic:: :gh:`v1.1.0 - unreleased <edaa-org/pyEDAA.Reports/releases/v1.1.0>`
+.. topic:: :gh:`v1.1.0 - 18.12.2026 <edaa-org/pyEDAA.Reports/releases/v1.1.0>`
 
    .. rubric:: New Features
 
