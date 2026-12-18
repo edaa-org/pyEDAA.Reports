@@ -85,6 +85,8 @@ class Testsuite(ju_Testsuite):
 		Convert a test suite of the unified test entity data model to the JUnit specific data model's test suite object
 		adhering to the JunitXml.TestLogger JUnit dialect.
 
+		A test case directly in the test suite gets the test suite's name as class name.
+
 		:param testsuite:      Test suite from unified data model.
 		:returns:              Test suite from JUnit specific data model (JunitXml.TestLogger JUnit dialect).
 		:raises UnittestError: If a test case is not part of a test suite hierarchy.
@@ -102,14 +104,13 @@ class Testsuite(ju_Testsuite):
 			if ts is None:
 				raise UnittestError(f"Testcase '{tc._name}' is not part of a hierarchy.")
 			elif ts is testsuite:
-				juTestsuite.AddTestcase(Testcase.FromTestcase(tc))
-				continue
-
-			classname = ts._name
-			ts = ts._parent
-			while ts is not None and ts._kind > TestsuiteKind.Logical:
-				classname = f"{ts._name}.{classname}"
-				ts = ts._parent
+				classname = testsuite._name
+			else:
+				classname = ts._name
+				ts =        ts._parent
+				while ts is not None and ts._kind > TestsuiteKind.Logical:
+					classname = f"{ts._name}.{classname}"
+					ts =        ts._parent
 
 			if classname in juTestsuite._testclasses:
 				juClass = juTestsuite._testclasses[classname]
@@ -128,7 +129,8 @@ class Testsuite(ju_Testsuite):
 		parameterized test class. Each part of the namespace becomes a test suite of kind
 		:attr:`~pyEDAA.Reports.Unittesting.TestsuiteKind.Namespace`, the class a test suite of kind
 		:attr:`~pyEDAA.Reports.Unittesting.TestsuiteKind.Class` holding the test cases. A nested class keeps the name .NET
-		gives it, e.g. ``Outer+Inner``.
+		gives it, e.g. ``Outer+Inner``. The test cases of a class named like this test suite belong to this test suite
+		itself.
 
 		:returns: Test suite of the unified test entity data model.
 		"""
@@ -143,6 +145,10 @@ class Testsuite(ju_Testsuite):
 		)
 
 		for testclass in self._testclasses.values():
+			if testclass._name == self._name:
+				testsuite.AddTestcases(tc.ToTestcase() for tc in testclass._testcases.values())
+				continue
+
 			namespace, separator, _ = testclass._name.partition("(")[0].rpartition(".")
 
 			suite = testsuite

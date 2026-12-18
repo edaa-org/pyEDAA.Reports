@@ -151,6 +151,26 @@ dialects (and simplifications) were created by the various frameworks emitting J
 | Testcase status        | ...          | ...          | always run   | more status values |                 |                  | reruns              |              | no errors        |
 +------------------------+--------------+--------------+--------------+--------------------+-----------------+------------------+---------------------+--------------+------------------+
 
+.. _UNITTEST/SpecificDataModel/JUnit/Dialects/Classnames:
+
+.. rubric:: Class Names in the Unified Data Model
+
+Writers relate a ``<testsuite>``'s ``name`` and the ``classname`` of its test cases in different ways. pytest writes one
+test suite ``pytest`` and the module path below it (``tests.unit.Module.Class``). Ant without a suite class, Gradle,
+GoogleTest, go-junit-report, cargo-nextest and OSVVM write one test suite per test class (or binary, package, OSVVM
+test suite) and repeat its name as ``classname``. Catch2 prefixes the ``classname`` with the test suite's name
+(``unit_tests.global``). Converted to the unified data model:
+
+* A ``classname`` equal to the test suite's name adds no test suite: its test cases belong to the test suite itself.
+* A ``classname`` starting with the test suite's name and a ``.`` contributes only its remaining parts.
+* Any other ``classname`` is split at ``.`` into test suites of kind package, module and class below the test suite
+  (go-junit-report: one test suite of kind class, named by the whole import path; JunitXml.TestLogger: namespaces
+  and class).
+
+Converted back, a test case directly in a test suite gets the test suite's name as ``classname`` - except in the pyTest
+dialect, which writes an empty ``classname`` (pytest's skipped test module). Catch2 prefixes each ``classname`` with
+the test suite's name again.
+
 .. _UNITTEST/SpecificDataModel/JUnit/Dialect/AnyJUnit:
 
 Any JUnit
@@ -305,7 +325,8 @@ Catch2 JUnit
       * Each test case and each path of nested sections is a ``<testcase>``, named by its section path
         (``TestCase/Section/Subsection``). A test case or section containing sections is a ``<testcase>`` of its own.
       * The ``classname`` is ``<executable>.global``, or ``<executable>.<fixture class>`` for a test case of a fixture
-        class (``::`` becomes ``.``).
+        class (``::`` becomes ``.``). In the unified data model, ``global`` and the fixture class are test suites of
+        kind class directly below the executable's test suite.
       * ``SKIP()`` writes a ``<skipped>`` element, a failed assertion a ``<failure>`` element, an unexpected exception
         an ``<error>`` element. Only the first of them per ``<testcase>`` is written.
       * Each ``<testcase>`` carries ``status="run"``.
@@ -520,7 +541,8 @@ go-junit-report JUnit
 * ``<properties>`` (``coverage.statements.pct``, and the properties of the options ``-p`` and ``-go-version``) and the
   ``id`` attribute aren't read.
 * In the unified data model, a test class becomes a test suite of kind class named by the whole import path; it isn't
-  split at ``.`` into packages.
+  split at ``.`` into packages. As the ``classname`` repeats the package's import path, a package's test cases belong
+  to its test suite directly.
 * Option ``-subtest-mode`` changes the parent tests: ``ignore-parent-results`` writes them as passed,
   ``exclude-parents`` leaves them out.
 
@@ -624,9 +646,9 @@ cargo-nextest JUnit
         ``@setup-script:<name>`` with one test case, and its command as ``<property>``. A ``<testsuite>`` has neither
         ``hostname``, nor ``timestamp``, nor ``time``.
       * ``<testcase>``: its ``name`` is the test's path in the binary, e.g. ``tests::failing``, its ``classname`` the
-        binary ID again. In the unified data model, the test cases are therefore in a test suite (class) of the same
-        name as the binary's test suite. The ``timestamp`` is kept as the test case's start time
-        (:attr:`~pyEDAA.Reports.Unittesting.JUnit.NextestJUnit.Testcase.StartTime`).
+        binary ID again. In the unified data model, the test cases therefore belong to the binary's test suite directly
+        (:ref:`UNITTEST/SpecificDataModel/JUnit/Dialects/Classnames`). The ``timestamp`` is kept as the test case's
+        start time (:attr:`~pyEDAA.Reports.Unittesting.JUnit.NextestJUnit.Testcase.StartTime`).
       * Status: ``<failure>`` is *failed*, ``<error>`` is *errored* (e.g. the test process didn't start, or leaked
         handles), ``<skipped>`` is *skipped*, a test case without one of these *passed*.
       * Retries: a test which passed in a retry (*flaky*) has a ``<flakyFailure>`` (or ``<flakyError>``) per failed
@@ -719,7 +741,8 @@ pyTest JUnit
       A test module skipped while collecting (``pytest.skip(..., allow_module_level=True)``) is written as a
       ``<testcase>`` with an empty ``classname``, named by the module, e.g. ``tests.unit.GHDLInDocker``. It is a test
       case without a class, contained in the test suite directly - also in the unified data model - and counted like
-      any other skipped test case.
+      any other skipped test case. The pyTest dialect writes a test case directly in a test suite with an empty
+      ``classname`` again.
 
       A report is validated against :ref:`PyTest-JUnit.xsd <SCHEMAS/PyTest-JUnit>`.
 

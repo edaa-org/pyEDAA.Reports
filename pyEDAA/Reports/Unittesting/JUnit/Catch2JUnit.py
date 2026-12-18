@@ -85,6 +85,9 @@ class Testsuite(ju_Testsuite):
 		Convert a test suite of the unified test entity data model to the JUnit specific data model's test suite object
 		adhering to the Catch2 JUnit dialect.
 
+		A test case directly in the test suite gets the test suite's name as class name. The class name of any other test
+		case is prefixed with the test suite's name, as Catch2 writes it (``unit_tests.global``).
+
 		:param testsuite:      Test suite from unified data model.
 		:returns:              Test suite from JUnit specific data model (Catch2 JUnit dialect).
 		:raises UnittestError: If a test case is not part of a test suite hierarchy.
@@ -108,14 +111,15 @@ class Testsuite(ju_Testsuite):
 			if ts is None:
 				raise UnittestError(f"Testcase '{tc._name}' is not part of a hierarchy.")
 			elif ts is testsuite:
-				juTestsuite.AddTestcase(Testcase.FromTestcase(tc))
-				continue
+				classname = testsuite._name
+			else:
+				classname = ts._name
+				ts =        ts._parent
+				while ts is not None and ts._kind > TestsuiteKind.Logical:
+					classname = f"{ts._name}.{classname}"
+					ts =        ts._parent
 
-			classname = ts._name
-			ts = ts._parent
-			while ts is not None and ts._kind > TestsuiteKind.Logical:
-				classname = f"{ts._name}.{classname}"
-				ts = ts._parent
+				classname = f"{testsuite._name}.{classname}"
 
 			if classname in juTestsuite._testclasses:
 				juClass = juTestsuite._testclasses[classname]
