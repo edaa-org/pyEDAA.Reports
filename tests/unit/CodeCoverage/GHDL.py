@@ -464,6 +464,7 @@ class Schema(Testcase):
 	def test_SchemaPerVersion(self) -> None:
 		"""Each format version has a JSON Schema, which accepts only that version."""
 		self.assertEqual(list(FormatVersion), list(SCHEMAS))
+		self.assertEqual("GHDL-Coverage-1.0.0.schema.json", FormatVersion.Version1_0_0.Schema)
 		for version, schemaFile in SCHEMAS.items():
 			with self.subTest(version=version):
 				schema = loads(readResourceFile(Resources, schemaFile))

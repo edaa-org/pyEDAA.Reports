@@ -603,6 +603,8 @@ class Schema(Testcase):
 
 	def test_Schemas(self) -> None:
 		self.assertEqual({FormatVersion.Version1_1: "JaCoCo-1.1.xsd"}, SCHEMAS)
+		self.assertEqual("JaCoCo-1.1.xsd", FormatVersion.Version1_1.Schema)
+		self.assertEqual("1.1", FormatVersion.Version1_1)
 		self.assertEqual("1.1", PUBLIC_IDENTIFIER.fullmatch("-//JACOCO//DTD Report 1.1//EN")[1])
 
 	def test_FormatVersion(self) -> None:

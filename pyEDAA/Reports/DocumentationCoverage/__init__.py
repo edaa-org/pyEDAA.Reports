@@ -59,7 +59,7 @@ from __future__            import annotations
 from datetime              import timedelta
 from enum                  import Enum, Flag
 from pathlib               import Path
-from typing                import Callable, ClassVar, Generator, Iterator, Optional as Nullable
+from typing                import Callable, ClassVar, Generator, Iterator, Optional as Nullable, Self
 
 from pyTooling.Common      import getFullyQualifiedName, getTypeName
 from pyTooling.Decorators  import export, readonly
@@ -198,108 +198,80 @@ class ItemKind(Enum):
 	(:attr:`Category`).
 	"""
 
-	Library =           1      #: A library of design units, e.g. a VHDL library.
-	Package =           2      #: A package, e.g. of Python, Java or Go, or a VHDL package.
-	PackageBody =       3      #: The body of a VHDL package.
-	Namespace =         4      #: A namespace, e.g. of C++ or TCL.
-	Module =            5      #: A module, e.g. a Python module.
-	SourceFile =        6      #: A source file, where the file is the language's unit, e.g. in C.
-	Entity =            7      #: A VHDL entity.
-	Architecture =      8      #: A VHDL architecture.
-	Configuration =     9      #: A VHDL configuration.
-	Context =           10     #: A VHDL context.
+	_category: ItemCategory  #: The category the kind belongs to.
 
-	Class =             11     #: A class.
-	Struct =            12     #: A structure, e.g. of C, C++ or Go.
-	Union =             13     #: A union of C or C++.
-	Interface =         14     #: An interface, e.g. of Java or Go.
-	Enumeration =       15     #: An enumeration.
-	Record =            16     #: A record, e.g. of Java or a VHDL record type.
-	Type =              17     #: Any other type declaration, e.g. a VHDL type or subtype.
-	TypeAlias =         18     #: A type alias, e.g. a C ``typedef`` or Python's ``type`` statement.
-	TypeVariable =      19     #: A type variable, e.g. Python's ``TypeVar``.
-	Component =         20     #: A VHDL component declaration.
+	def __new__(cls, value: int, category: ItemCategory) -> Self:
+		"""
+		Create a member from its value and its category.
 
-	Function =          21     #: A function.
-	Method =            22     #: A method of a type.
-	Constructor =       23     #: A type's constructor, e.g. Python's ``__init__``.
-	Destructor =        24     #: A type's destructor, e.g. of C++, or Python's ``__del__``.
-	Property =          25     #: A property: a method accessed like a field.
-	Procedure =         26     #: A procedure, e.g. of VHDL or TCL.
-	Macro =             27     #: A preprocessor macro, e.g. of C.
-	Process =           28     #: A VHDL process.
+		:param value:    The member's value.
+		:param category: The category the kind belongs to.
+		:returns:        The member.
+		"""
+		member =           object.__new__(cls)
+		member._value_ =   value
+		member._category = category
 
-	Field =             29     #: A field of a type, e.g. a class' field or a record's element.
-	EnumerationMember = 30     #: A member of an enumeration.
+		return member
 
-	Variable =          31     #: A variable of a container, e.g. a module's variable.
-	Signal =            32     #: A VHDL signal.
-	FileObject =        33     #: A file object, e.g. declared by a VHDL file declaration.
-	Constant =          34     #: A constant.
+	Library =           1,  ItemCategory.Container  #: A library of design units, e.g. a VHDL library.
+	Package =           2,  ItemCategory.Container  #: A package, e.g. of Python, Java or Go, or a VHDL package.
+	PackageBody =       3,  ItemCategory.Container  #: The body of a VHDL package.
+	Namespace =         4,  ItemCategory.Container  #: A namespace, e.g. of C++ or TCL.
+	Module =            5,  ItemCategory.Container  #: A module, e.g. a Python module.
+	SourceFile =        6,  ItemCategory.Container  #: A source file, where the file is the language's unit, e.g. in C.
+	Entity =            7,  ItemCategory.Container  #: A VHDL entity.
+	Architecture =      8,  ItemCategory.Container  #: A VHDL architecture.
+	Configuration =     9,  ItemCategory.Container  #: A VHDL configuration.
+	Context =           10, ItemCategory.Container  #: A VHDL context.
 
-	Generic =           35     #: A VHDL generic.
-	TypeParameter =     36     #: A type parameter, e.g. of a C++ template or a Java generic class.
-	Parameter =         37     #: A parameter declared as an item of its own, e.g. of a VHDL subprogram.
-	Port =              38     #: A VHDL port.
+	Class =             11, ItemCategory.Type       #: A class.
+	Struct =            12, ItemCategory.Type       #: A structure, e.g. of C, C++ or Go.
+	Union =             13, ItemCategory.Type       #: A union of C or C++.
+	Interface =         14, ItemCategory.Type       #: An interface, e.g. of Java or Go.
+	Enumeration =       15, ItemCategory.Type       #: An enumeration.
+	Record =            16, ItemCategory.Type       #: A record, e.g. of Java or a VHDL record type.
+	Type =              17, ItemCategory.Type       #: Any other type declaration, e.g. a VHDL type or subtype.
+	TypeAlias =         18, ItemCategory.Type       #: A type alias, e.g. a C ``typedef`` or Python's ``type`` statement.
+	TypeVariable =      19, ItemCategory.Type       #: A type variable, e.g. Python's ``TypeVar``.
+	Component =         20, ItemCategory.Type       #: A VHDL component declaration.
 
-	Alias =             39     #: An alias, e.g. a VHDL alias declaration.
-	Attribute =         40     #: A VHDL attribute declaration.
-	Other =             41     #: Any other documentable item.
+	Function =          21, ItemCategory.Callable   #: A function.
+	Method =            22, ItemCategory.Callable   #: A method of a type.
+	Constructor =       23, ItemCategory.Callable   #: A type's constructor, e.g. Python's ``__init__``.
+	Destructor =        24, ItemCategory.Callable   #: A type's destructor, e.g. of C++, or Python's ``__del__``.
+	Property =          25, ItemCategory.Callable   #: A property: a method accessed like a field.
+	Procedure =         26, ItemCategory.Callable   #: A procedure, e.g. of VHDL or TCL.
+	Macro =             27, ItemCategory.Callable   #: A preprocessor macro, e.g. of C.
+	Process =           28, ItemCategory.Callable   #: A VHDL process.
 
-	DEFAULT =           Other  #: The kind of an item, which is no other kind.
+	Field =             29, ItemCategory.Field      #: A field of a type, e.g. a class' field or a record's element.
+	EnumerationMember = 30, ItemCategory.Field      #: A member of an enumeration.
 
-	__CATEGORIES: ClassVar[dict[int, ItemCategory]] = {
-		Library:           ItemCategory.Container,
-		Package:           ItemCategory.Container,
-		PackageBody:       ItemCategory.Container,
-		Namespace:         ItemCategory.Container,
-		Module:            ItemCategory.Container,
-		SourceFile:        ItemCategory.Container,
-		Entity:            ItemCategory.Container,
-		Architecture:      ItemCategory.Container,
-		Configuration:     ItemCategory.Container,
-		Context:           ItemCategory.Container,
-		Class:             ItemCategory.Type,
-		Struct:            ItemCategory.Type,
-		Union:             ItemCategory.Type,
-		Interface:         ItemCategory.Type,
-		Enumeration:       ItemCategory.Type,
-		Record:            ItemCategory.Type,
-		Type:              ItemCategory.Type,
-		TypeAlias:         ItemCategory.Type,
-		TypeVariable:      ItemCategory.Type,
-		Component:         ItemCategory.Type,
-		Function:          ItemCategory.Callable,
-		Method:            ItemCategory.Callable,
-		Constructor:       ItemCategory.Callable,
-		Destructor:        ItemCategory.Callable,
-		Property:          ItemCategory.Callable,
-		Procedure:         ItemCategory.Callable,
-		Macro:             ItemCategory.Callable,
-		Process:           ItemCategory.Callable,
-		Field:             ItemCategory.Field,
-		EnumerationMember: ItemCategory.Field,
-		Variable:          ItemCategory.Variable,
-		Signal:            ItemCategory.Variable,
-		FileObject:        ItemCategory.Variable,
-		Constant:          ItemCategory.Constant,
-		Generic:           ItemCategory.Generic,
-		TypeParameter:     ItemCategory.Generic,
-		Parameter:         ItemCategory.Parameter,
-		Port:              ItemCategory.Parameter,
-		Alias:             ItemCategory.Other,
-		Attribute:         ItemCategory.Other,
-		Other:             ItemCategory.Other,
-	}  #: The category of each kind, by the kind's value.
+	Variable =          31, ItemCategory.Variable   #: A variable of a container, e.g. a module's variable.
+	Signal =            32, ItemCategory.Variable   #: A VHDL signal.
+	FileObject =        33, ItemCategory.Variable   #: A file object, e.g. declared by a VHDL file declaration.
+	Constant =          34, ItemCategory.Constant   #: A constant.
+
+	Generic =           35, ItemCategory.Generic    #: A VHDL generic.
+	TypeParameter =     36, ItemCategory.Generic    #: A type parameter, e.g. of a C++ template or a Java generic class.
+	Parameter =         37, ItemCategory.Parameter  #: A parameter declared as an item of its own, e.g. of a VHDL subprogram.
+	Port =              38, ItemCategory.Parameter  #: A VHDL port.
+
+	Alias =             39, ItemCategory.Other      #: An alias, e.g. a VHDL alias declaration.
+	Attribute =         40, ItemCategory.Other      #: A VHDL attribute declaration.
+	Other =             41, ItemCategory.Other      #: Any other documentable item.
+
+	DEFAULT =           Other                       #: The kind of an item, which is no other kind.
 
 	@readonly
 	def Category(self) -> ItemCategory:
 		"""
-		Read-only property to return the category this kind belongs to.
+		Read-only property to access the category this kind belongs to (:attr:`_category`).
 
 		:returns: The kind's category.
 		"""
-		return self.__CATEGORIES[self.value]
+		return self._category
 
 
 @export
@@ -782,7 +754,8 @@ class Directory(BaseWithPath):
 			ex.add_note(f"Got type '{getFullyQualifiedName(path)}'.")
 			raise ex
 
-		parts = [Path(part) for part in path.parts if part not in ("", ".", path.anchor)]
+		anchor = path.anchor
+		parts =  [Path(part) for part in path.parts if part != "" and part != "." and part != anchor]
 		if len(parts) == 0:
 			ex = ValueError("Parameter 'path' names no file.")
 			ex.add_note(f"Got path '{path}'.")

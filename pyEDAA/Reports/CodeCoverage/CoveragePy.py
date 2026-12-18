@@ -99,8 +99,34 @@ class FormatVersion(IntEnum):
 	functions and classes of a file. A report of an earlier coverage.py states no format version and isn't supported.
 	"""
 
-	Version2 = 2  #: Format 2, written by coverage.py 7.4.1 to 7.5.
-	Version3 = 3  #: Format 3, written by coverage.py 7.6 and later.
+	_schema: str  #: The JSON Schema a report of this version is validated against.
+
+	def __new__(cls, value: int, schema: str) -> Self:
+		"""
+		Create a member from its value and its schema.
+
+		:param value:  The member's value.
+		:param schema: The file name of the JSON Schema a report of this version is validated against.
+		:returns:      The member.
+		"""
+		member =         int.__new__(cls, value)
+		member._value_ = value
+		member._schema = schema
+
+		return member
+
+	Version2 = 2, "CoveragePy-2.schema.json"  #: Format 2, written by coverage.py 7.4.1 to 7.5.
+	Version3 = 3, "CoveragePy-3.schema.json"  #: Format 3, written by coverage.py 7.6 and later.
+
+	@readonly
+	def Schema(self) -> str:
+		"""
+		Read-only property to access the file name of the JSON Schema a report of this version is validated against
+		(:attr:`_schema`).
+
+		:returns: The schema's file name in :mod:`pyEDAA.Reports.Resources`.
+		"""
+		return self._schema
 
 	@classmethod
 	def Parse(cls, value: int) -> Self:
@@ -128,10 +154,12 @@ class FormatVersion(IntEnum):
 		return cls(value)
 
 
-SCHEMAS: dict[FormatVersion, str] = {
-	FormatVersion.Version2: "CoveragePy-2.schema.json",
-	FormatVersion.Version3: "CoveragePy-3.schema.json"
-}  #: Per format version, the JSON Schema a report of that version is validated against.
+SCHEMAS: dict[FormatVersion, str] = {version: version.Schema for version in FormatVersion}
+"""
+Per format version, the JSON Schema a report of that version is validated against.
+
+Built from :attr:`FormatVersion.Schema`.
+"""
 
 
 @export
@@ -991,7 +1019,7 @@ class Document(cc_Document, Report):
 	def Analyze(self) -> None:
 		"""
 		Parse the JSON file, read the format version it states, and validate it against the JSON Schema of that version
-		(:data:`SCHEMAS`).
+		(:attr:`FormatVersion.Schema`).
 
 		:raises CodeCoverageError: If the file doesn't exist.
 		:raises CodeCoverageError: If the file can't be read.
@@ -1032,7 +1060,7 @@ class Document(cc_Document, Report):
 				ex.add_note(f"Supported format versions: {', '.join(str(member.value) for member in FormatVersion)}.")
 				raise ex from cause
 
-			schemaFile = SCHEMAS[formatVersion]
+			schemaFile = formatVersion.Schema
 			try:
 				schema = loads(readResourceFile(Resources, schemaFile))
 			except (ToolingException, JSONDecodeError) as ex:

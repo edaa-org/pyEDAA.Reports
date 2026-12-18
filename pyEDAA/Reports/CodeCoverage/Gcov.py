@@ -104,8 +104,34 @@ class FormatVersion(IntEnum):
 	a branch, and the calls and conditions of a line; GCC 15 adds the prime paths of a function to format 2.
 	"""
 
-	Version1 = 1  #: Format 1, written by GCC 9 to 13.
-	Version2 = 2  #: Format 2, written by GCC 14 and later.
+	_schema: str  #: The JSON Schema a report of this version is validated against.
+
+	def __new__(cls, value: int, schema: str) -> Self:
+		"""
+		Create a member from its value and its schema.
+
+		:param value:  The member's value.
+		:param schema: The file name of the JSON Schema a report of this version is validated against.
+		:returns:      The member.
+		"""
+		member =         int.__new__(cls, value)
+		member._value_ = value
+		member._schema = schema
+
+		return member
+
+	Version1 = 1, "Gcov-1.schema.json"  #: Format 1, written by GCC 9 to 13.
+	Version2 = 2, "Gcov-2.schema.json"  #: Format 2, written by GCC 14 and later.
+
+	@readonly
+	def Schema(self) -> str:
+		"""
+		Read-only property to access the file name of the JSON Schema a report of this version is validated against
+		(:attr:`_schema`).
+
+		:returns: The schema's file name in :mod:`pyEDAA.Reports.Resources`.
+		"""
+		return self._schema
 
 	@classmethod
 	def Parse(cls, value: str) -> Self:
@@ -138,10 +164,12 @@ class FormatVersion(IntEnum):
 # Like '_Path': DataFile has a property named 'FormatVersion'.
 _FormatVersion = FormatVersion
 
-SCHEMAS: dict[FormatVersion, str] = {
-	FormatVersion.Version1: "Gcov-1.schema.json",
-	FormatVersion.Version2: "Gcov-2.schema.json"
-}  #: Per format version, the JSON Schema a JSON object of that version is validated against.
+SCHEMAS: dict[FormatVersion, str] = {version: version.Schema for version in FormatVersion}
+"""
+Per format version, the JSON Schema a JSON object of that version is validated against.
+
+Built from :attr:`FormatVersion.Schema`.
+"""
 
 
 @export
@@ -1568,7 +1596,7 @@ class Document(cc_Document, Coverage):
 	def Analyze(self) -> None:
 		"""
 		Read the file - decompressing it, if gzip-compressed -, parse its JSON objects and validate each against the JSON
-		Schema of the format version it states (:data:`SCHEMAS`).
+		Schema of the format version it states (:attr:`FormatVersion.Schema`).
 
 		:raises CodeCoverageError: If the file doesn't exist.
 		:raises CodeCoverageError: If the file can't be read.
@@ -1628,7 +1656,7 @@ class Document(cc_Document, Coverage):
 					ex.add_note(f"Supported format versions: {', '.join(str(member.value) for member in FormatVersion)}.")
 					raise ex from cause
 
-				schemaFile = SCHEMAS[formatVersion]
+				schemaFile = formatVersion.Schema
 				if (validator := validators.get(formatVersion)) is None:
 					try:
 						schema = loads(readResourceFile(Resources, schemaFile))

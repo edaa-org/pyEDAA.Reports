@@ -480,6 +480,11 @@ class Versions(Testcase):
 
 				self.assertEqual("Parameter 'value' is not of type 'int'.", str(context.exception))
 
+	def test_Schema(self) -> None:
+		"""The schema is data of the member; the value stays the format number."""
+		self.assertEqual("CoveragePy-3.schema.json", FormatVersion.Version3.Schema)
+		self.assertEqual(3, FormatVersion.Version3)
+
 	def test_Parse_Unknown(self) -> None:
 		with self.assertRaises(ValueError) as context:
 			_ = FormatVersion.Parse(4)

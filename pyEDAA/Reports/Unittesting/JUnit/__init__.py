@@ -1135,6 +1135,8 @@ class Testsuite(TestsuiteBase):
 		"""
 		Convert a test suite of the unified test entity data model to the JUnit specific data model's test suite object.
 
+		A test case directly in the test suite gets the test suite's name as class name.
+
 		:param testsuite: Test suite from unified data model.
 		:returns:         Test suite from JUnit specific data model.
 		"""
@@ -1151,14 +1153,13 @@ class Testsuite(TestsuiteBase):
 			if ts is None:
 				raise UnittestError(f"Testcase '{tc._name}' is not part of a hierarchy.")
 			elif ts is testsuite:
-				juTestsuite.AddTestcase(Testcase.FromTestcase(tc))
-				continue
-
-			classname = ts._name
-			ts = ts._parent
-			while ts is not None and ts._kind > TestsuiteKind.Logical:
-				classname = f"{ts._name}.{classname}"
-				ts = ts._parent
+				classname = testsuite._name
+			else:
+				classname = ts._name
+				ts =        ts._parent
+				while ts is not None and ts._kind > TestsuiteKind.Logical:
+					classname = f"{ts._name}.{classname}"
+					ts =        ts._parent
 
 			if classname in juTestsuite._testclasses:
 				juClass = juTestsuite._testclasses[classname]
@@ -1170,6 +1171,18 @@ class Testsuite(TestsuiteBase):
 		return juTestsuite
 
 	def ToTestsuite(self) -> ut_Testsuite:
+		"""
+		Convert this test suite to a test suite of the unified test entity data model.
+
+		Each test class name is split at ``.`` into nested test suites below this test suite: the last part is of kind
+		:attr:`~pyEDAA.Reports.Unittesting.TestsuiteKind.Class`, the part before it of kind
+		:attr:`~pyEDAA.Reports.Unittesting.TestsuiteKind.Module`, all others of kind
+		:attr:`~pyEDAA.Reports.Unittesting.TestsuiteKind.Package`. A class name starting with this test suite's name and
+		a ``.`` contributes only its remaining parts. The test cases of a class named like this test suite, e.g. OSVVM's or
+		Ant's test suite per class, belong to this test suite itself.
+
+		:returns: A test suite of the unified test entity data model.
+		"""
 		testsuite = ut_Testsuite(
 			self._name,
 			kind=TestsuiteKind.Logical,
@@ -1181,8 +1194,15 @@ class Testsuite(TestsuiteBase):
 		)
 
 		for testclass in self._testclasses.values():
-			suite = testsuite
-			classpath = testclass._name.split(".")
+			classname = testclass._name
+			if classname == self._name:
+				testsuite.AddTestcases(tc.ToTestcase() for tc in testclass._testcases.values())
+				continue
+			elif classname.startswith(f"{self._name}."):
+				classname = classname[len(self._name) + 1:]
+
+			suite =     testsuite
+			classpath = classname.split(".")
 			for element in classpath:
 				if element in suite._testsuites:
 					suite = suite._testsuites[element]

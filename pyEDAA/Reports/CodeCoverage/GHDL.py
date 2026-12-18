@@ -33,10 +33,10 @@ GHDL's JSON code coverage format: a model of the format, read from coverage file
 model.
 
 GHDL writes the format when simulating with ``ghdl -r --coverage``, by default to :file:`coverage-<timestamp>.json`. A
-coverage file is validated against the JSON Schema of the format version it states, listed in :data:`SCHEMAS` - e.g.
-:file:`GHDL-Coverage-1.0.0.schema.json`, reverse-engineered from GHDL. The format's model keeps what the file states: a
-:class:`Document` holds :class:`File` records, each with its checksum and, per line with a coverage point, whether the
-line ran.
+coverage file is validated against the JSON Schema of the format version it states, listed in
+:attr:`FormatVersion.Schema` - e.g. :file:`GHDL-Coverage-1.0.0.schema.json`, reverse-engineered from GHDL. The format's
+model keeps what the file states: a :class:`Document` holds :class:`File` records, each with its checksum and, per line
+with a coverage point, whether the line ran.
 
 :class:`MergedReport` merges the coverage files of several simulation runs, as ``ghdl coverage`` reads several files.
 :meth:`Document.ToCoverageSummary` and :meth:`MergedReport.ToCoverageSummary` convert to the common model of
@@ -68,7 +68,7 @@ from datetime                    import datetime, timezone
 from json                        import JSONDecodeError, loads
 from pathlib                     import Path
 from re                          import fullmatch
-from typing                      import Any, Generic, Iterable, Optional as Nullable, TypeVar
+from typing                      import Any, Generic, Iterable, Optional as Nullable, Self, TypeVar
 
 from pyTooling.Common            import getFullyQualifiedName, readResourceFile, StringEnum
 from pyTooling.Decorators        import export, readonly
@@ -98,12 +98,41 @@ class FormatVersion(StringEnum):
 	GHDL's writer :file:`src/ghdldrv/ghdlcovout.adb` writes only version ``1.0.0``.
 	"""
 
-	Version1_0_0 = "1.0.0"  #: Format version 1.0.0.
+	_schema: str  #: The JSON Schema a report of this version is validated against.
+
+	def __new__(cls, value: str, schema: str) -> Self:
+		"""
+		Create a member from its value and its schema.
+
+		:param value:  The member's value.
+		:param schema: The file name of the JSON Schema a report of this version is validated against.
+		:returns:      The member.
+		"""
+		member =         str.__new__(cls, value)
+		member._value_ = value
+		member._schema = schema
+
+		return member
+
+	Version1_0_0 = "1.0.0", "GHDL-Coverage-1.0.0.schema.json"  #: Format version 1.0.0.
+
+	@readonly
+	def Schema(self) -> str:
+		"""
+		Read-only property to access the file name of the JSON Schema a report of this version is validated against
+		(:attr:`_schema`).
+
+		:returns: The schema's file name in :mod:`pyEDAA.Reports.Resources`.
+		"""
+		return self._schema
 
 
-SCHEMAS: dict[FormatVersion, str] = {
-	FormatVersion.Version1_0_0: "GHDL-Coverage-1.0.0.schema.json",
-}  #: The JSON Schema a coverage file is validated against, per format version.
+SCHEMAS: dict[FormatVersion, str] = {version: version.Schema for version in FormatVersion}
+"""
+The JSON Schema a coverage file is validated against, per format version.
+
+Built from :attr:`FormatVersion.Schema`.
+"""
 
 
 @export
@@ -424,7 +453,9 @@ class Document(cc_Document, Report):
 
 	def Analyze(self) -> None:
 		"""
-		Parse the JSON file, read its format version and validate it against the version's JSON Schema in :data:`SCHEMAS`.
+		Parse the JSON file, read its format version and validate it against that version's JSON Schema.
+
+		The schema is the format version's :attr:`FormatVersion.Schema`.
 
 		:raises CodeCoverageError: If the file doesn't exist.
 		:raises CodeCoverageError: If the file can't be read.
@@ -469,7 +500,7 @@ class Document(cc_Document, Report):
 				ex.add_note(f"Supported format versions: {', '.join(FormatVersion)}.")
 				raise ex
 
-			schemaFile = SCHEMAS[formatVersion]
+			schemaFile = formatVersion.Schema
 			try:
 				schema = loads(readResourceFile(Resources, schemaFile))
 			except (ToolingException, JSONDecodeError) as ex:

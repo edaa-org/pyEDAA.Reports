@@ -1,8 +1,8 @@
 -r ../../requirements.txt
 
 # Test Runner
-pytest ~= 9.1
-pytest-xdist ~= 3.8
+pytest ~= 9.2
+pytest-xdist ~= 3.9
 
 # XML schema validation of the converted reports
 xmlschema ~= 4.3
