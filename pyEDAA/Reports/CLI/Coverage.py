@@ -132,7 +132,7 @@ class CoverageHandlers(metaclass=ExtendedType, mixin=True):
 
 		if args.input is None:
 			self.WriteError("Option '--input=[<Format>:]<File>' is missing.")
-			self.Exit(3)
+			self.Exit(self.COMMAND_LINE_ERROR_EXIT_CODE)
 
 		try:
 			summary = self._ReadCoverage(args.input, inputFormats)
@@ -140,7 +140,7 @@ class CoverageHandlers(metaclass=ExtendedType, mixin=True):
 			self.WriteFatal(str(ex), immediateExit=False)
 			for note in getattr(ex, "__notes__", ()):
 				self.WriteErrorNote(note)
-			self.Exit(1)
+			self.Exit(self.ERROR_EXIT_CODE)
 
 		lines =    f"{summary.CoveredLines} of {summary.TotalLines}"
 		branches = f"{summary.CoveredBranches} of {summary.TotalBranches}"
