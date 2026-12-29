@@ -32,13 +32,14 @@
 The command ``coverage``, driven through the command line: read a report of each format, show its figures, write
 Cobertura XML.
 """
-from pathlib   import Path
-from typing    import ClassVar
+from pathlib                               import Path
+from typing                                import ClassVar
 
-from lxml.etree        import XMLSchema, parse
+from lxml.etree                            import XMLSchema, parse
 
-from pyTooling.Common  import getResourceFile
-from pyTooling.Testing import ApplicationTestcase
+from pyTooling.Common                      import getResourceFile
+from pyTooling.TerminalUI                  import TerminalApplication
+from pyTooling.Testing                     import ApplicationTestcase
 
 from pyEDAA.Reports                        import Resources
 from pyEDAA.Reports.CodeCoverage.Cobertura import STRICT_SCHEMA, Document as CoberturaDocument
@@ -198,20 +199,20 @@ class CoverageCommand(ApplicationTestcase):
 		)
 		result = self.RunEntrypoint("coverage", f"--input=QuestaSim-XML:{inputFile}", timeout=60.0)
 
-		self.assertExitCode(result, 1)
+		self.assertExitCode(result, TerminalApplication.ERROR_EXIT_CODE)
 		self.assertIn(f"QuestaSim coverage report '{inputFile}' has no statements to convert.", result.stdout)
 		self.assertIn("Write the report with details: 'vcover report -xml -details ...'.", result.stdout)
 
 	def test_MissingInput(self) -> None:
 		result = self.RunEntrypoint("coverage", timeout=60.0)
 
-		self.assertExitCode(result, 3)
+		self.assertExitCode(result, TerminalApplication.COMMAND_LINE_ERROR_EXIT_CODE)
 		self.assertIn("Option '--input=[<Format>:]<File>' is missing.", result.stdout)
 
 	def test_UnsupportedInputFormat(self) -> None:
 		result = self.RunEntrypoint("coverage", "--input=Foo:coverage.xml", timeout=60.0)
 
-		self.assertExitCode(result, 1)
+		self.assertExitCode(result, TerminalApplication.ERROR_EXIT_CODE)
 		self.assertIn("Unsupported code coverage format for input: 'Foo:coverage.xml'.", result.stdout)
 		self.assertIn("Supported formats: Aldec-UCDB-XML, Any-Cobertura, CoveragePy-Cobertura", result.stdout)
 		self.assertIn("without format: Any-Cobertura.", result.stdout)
@@ -221,7 +222,7 @@ class CoverageCommand(ApplicationTestcase):
 		inputFile = DATA_DIRECTORY / "GCC/Main.gcov.json.gz"
 		result = self.RunEntrypoint("coverage", f"--input=gcov-json:{inputFile}", timeout=60.0)
 
-		self.assertExitCode(result, 1)
+		self.assertExitCode(result, TerminalApplication.ERROR_EXIT_CODE)
 		self.assertIn("Unsupported code coverage format for input", result.stdout)
 
 	def test_DefaultFormats(self) -> None:
@@ -242,7 +243,7 @@ class CoverageCommand(ApplicationTestcase):
 	def test_MissingFile(self) -> None:
 		result = self.RunEntrypoint("coverage", f"--input=Gcov-JSON:{OUTPUT_DIRECTORY / 'missing.json'}", timeout=60.0)
 
-		self.assertExitCode(result, 1)
+		self.assertExitCode(result, TerminalApplication.ERROR_EXIT_CODE)
 		self.assertIn("does not exist", result.stdout)
 
 	def test_UnsupportedOutputFormat(self) -> None:
