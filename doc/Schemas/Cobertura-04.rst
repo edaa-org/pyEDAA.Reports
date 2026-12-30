@@ -33,6 +33,19 @@ A report :meth:`Document.Write <pyEDAA.Reports.CodeCoverage.Cobertura.Document.W
 
             xmllint --schema Cobertura-04.xsd --noout coverage.xml
 
+.. _SCHEMAS/Cobertura-04/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. pytooling:zoom-box::
+   :caption: The types of :file:`Cobertura-04.xsd`.
+
+   .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/Cobertura-04.xsd
+
 .. _SCHEMAS/Cobertura-04/Source:
 
 Source

@@ -30,6 +30,19 @@ required, a ``result`` is ``0`` or ``1`` per line number, and an unknown field i
 
             check-jsonschema --schemafile GHDL-Coverage-1.0.0.schema.json coverage-*.json
 
+.. _SCHEMAS/GHDL-Coverage-1.0.0/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/JSONSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. pytooling:zoom-box::
+   :caption: The types of :file:`GHDL-Coverage-1.0.0.schema.json`.
+
+   .. jsonschema-graph:: ../../pyEDAA/Reports/Resources/GHDL-Coverage-1.0.0.schema.json
+
 .. _SCHEMAS/GHDL-Coverage-1.0.0/Source:
 
 Source

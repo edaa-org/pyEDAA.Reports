@@ -16,6 +16,11 @@ Version 1.x (2026)
    * :mod:`pyEDAA.Reports.CLI`: the program exits with code 2 instead of 3, if option ``--input`` (or ``--merge``) is
      missing, as for every other wrong command line.
 
+   .. rubric:: Documentation
+
+   * Each :ref:`schema <SCHEMAS>` pyEDAA.Reports ships has a diagram of its types, drawn from the schema by
+     pyTooling.Sphinx 1.4 and zoomable in the page.
+
 .. topic:: :gh:`v1.1.0 - 18.12.2026 <edaa-org/pyEDAA.Reports/releases/v1.1.0>`
 
    .. rubric:: New Features

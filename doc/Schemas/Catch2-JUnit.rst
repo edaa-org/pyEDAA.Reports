@@ -26,6 +26,20 @@ Read by :class:`pyEDAA.Reports.Unittesting.JUnit.Catch2JUnit.Document` - see
 
             xmllint --schema Catch2-JUnit.xsd --noout report.xml
 
+.. _SCHEMAS/Catch2-JUnit/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. pytooling:zoom-box::
+   :caption: The types of :file:`Catch2-JUnit.xsd`.
+
+   .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/Catch2-JUnit.xsd
+      :direction: left-to-right
+
 .. _SCHEMAS/Catch2-JUnit/Source:
 
 Source
