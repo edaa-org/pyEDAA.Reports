@@ -101,7 +101,7 @@ Available schemas
      - :class:`pyEDAA.Reports.Unittesting.pyTooling.Document`
 
 :file:`TestReport-v0.1.xsd` is pyTooling's: the reader takes it from :mod:`pyTooling.Resources`, and its source is on
-:ref:`pyTooling's schema page <pyTool:SCHEMAS/TestReport-v0.1>`.
+:external+pyTool:ref:`pyTooling's schema page <SCHEMAS/TestReport-v0.1>`.
 
 .. _SCHEMAS/Programmatically:
 

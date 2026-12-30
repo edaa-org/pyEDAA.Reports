@@ -12,5 +12,5 @@ pyTooling ships it in, so pyEDAA.Reports carries no copy of it.
 
 .. seealso::
 
-   :ref:`TestReport v0.1 <pyTool:SCHEMAS/TestReport-v0.1>`
+   :external+pyTool:ref:`TestReport v0.1 <SCHEMAS/TestReport-v0.1>`
       |rarr| pyTooling's page of the schema: download, validation, diagram and source.

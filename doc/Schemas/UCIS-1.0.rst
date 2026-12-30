@@ -35,6 +35,19 @@ example's ``branchStatement`` for ``statement``, ``exprBin`` for ``bin``, or a `
 
             xmllint --schema UCIS-1.0.xsd --noout coverage.xml
 
+.. _SCHEMAS/UCIS-1.0/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. pytooling:zoom-box::
+   :caption: The types of :file:`UCIS-1.0.xsd`.
+
+   .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/UCIS-1.0.xsd
+
 .. _SCHEMAS/UCIS-1.0/Source:
 
 Source
