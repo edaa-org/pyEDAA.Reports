@@ -37,7 +37,6 @@ a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
    :caption: The types of :file:`GoogleTest-JUnit.xsd`.
 
    .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/GoogleTest-JUnit.xsd
-      :direction: left-to-right
 
 .. _SCHEMAS/GoogleTest-JUnit/Source:
 

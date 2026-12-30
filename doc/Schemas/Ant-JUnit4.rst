@@ -37,7 +37,6 @@ a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
    :caption: The types of :file:`Ant-JUnit4.xsd`.
 
    .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/Ant-JUnit4.xsd
-      :direction: left-to-right
 
 .. _SCHEMAS/Ant-JUnit4/Source:
 

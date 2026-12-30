@@ -40,7 +40,6 @@ a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
    :caption: The types of :file:`GoJUnitReport-JUnit.xsd`.
 
    .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/GoJUnitReport-JUnit.xsd
-      :direction: left-to-right
 
 .. _SCHEMAS/GoJUnitReport-JUnit/Source:
 

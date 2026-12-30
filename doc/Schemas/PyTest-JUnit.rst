@@ -37,7 +37,6 @@ a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
    :caption: The types of :file:`PyTest-JUnit.xsd`.
 
    .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/PyTest-JUnit.xsd
-      :direction: left-to-right
 
 .. _SCHEMAS/PyTest-JUnit/Source:
 

@@ -46,7 +46,6 @@ a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
    :caption: The types of :file:`Aldec-UCDB.xsd`.
 
    .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/Aldec-UCDB.xsd
-      :direction: left-to-right
 
 .. _SCHEMAS/Aldec-UCDB/Source:
 
