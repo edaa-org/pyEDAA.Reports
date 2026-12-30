@@ -43,7 +43,6 @@ a box <DIR/JSONSchemaGraph/Box>`. The buttons zoom and move the diagram.
    :caption: The types of :file:`CoveragePy-3.schema.json`.
 
    .. jsonschema-graph:: ../../pyEDAA/Reports/Resources/CoveragePy-3.schema.json
-      :direction: left-to-right
 
 .. _SCHEMAS/CoveragePy-3/Source:
 

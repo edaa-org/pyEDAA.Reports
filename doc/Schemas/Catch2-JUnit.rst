@@ -38,7 +38,6 @@ a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
    :caption: The types of :file:`Catch2-JUnit.xsd`.
 
    .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/Catch2-JUnit.xsd
-      :direction: left-to-right
 
 .. _SCHEMAS/Catch2-JUnit/Source:
 

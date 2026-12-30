@@ -38,7 +38,6 @@ a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
    :caption: The types of :file:`Nextest-JUnit.xsd`.
 
    .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/Nextest-JUnit.xsd
-      :direction: left-to-right
 
 .. _SCHEMAS/Nextest-JUnit/Source:
 

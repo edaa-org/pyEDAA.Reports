@@ -46,7 +46,6 @@ a box <DIR/JSONSchemaGraph/Box>`. The buttons zoom and move the diagram.
    :caption: The types of :file:`Gcov-2.schema.json`.
 
    .. jsonschema-graph:: ../../pyEDAA/Reports/Resources/Gcov-2.schema.json
-      :direction: left-to-right
 
 .. _SCHEMAS/Gcov-2/Source:
 
