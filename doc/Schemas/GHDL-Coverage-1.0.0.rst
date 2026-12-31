@@ -38,10 +38,8 @@ Diagram
 Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
 a box <DIR/JSONSchemaGraph/Box>`. The buttons zoom and move the diagram.
 
-.. pytooling:zoom-box::
+.. jsonschema-graph:: ../../pyEDAA/Reports/Resources/GHDL-Coverage-1.0.0.schema.json
    :caption: The types of :file:`GHDL-Coverage-1.0.0.schema.json`.
-
-   .. jsonschema-graph:: ../../pyEDAA/Reports/Resources/GHDL-Coverage-1.0.0.schema.json
 
 .. _SCHEMAS/GHDL-Coverage-1.0.0/Source:
 

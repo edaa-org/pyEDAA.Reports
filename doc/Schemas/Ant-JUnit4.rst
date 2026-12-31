@@ -33,10 +33,8 @@ Diagram
 Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
 a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
 
-.. pytooling:zoom-box::
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/Ant-JUnit4.xsd
    :caption: The types of :file:`Ant-JUnit4.xsd`.
-
-   .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/Ant-JUnit4.xsd
 
 .. _SCHEMAS/Ant-JUnit4/Source:
 
