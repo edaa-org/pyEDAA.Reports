@@ -25,6 +25,17 @@ Read by :class:`pyEDAA.Reports.Unittesting.JUnit.GoogleTestJUnit.Document` - see
 
             xmllint --schema GoogleTest-JUnit.xsd --noout report.xml
 
+.. _SCHEMAS/GoogleTest-JUnit/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/GoogleTest-JUnit.xsd
+   :caption: The types of :file:`GoogleTest-JUnit.xsd`.
+
 .. _SCHEMAS/GoogleTest-JUnit/Source:
 
 Source

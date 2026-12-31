@@ -93,6 +93,7 @@ html_theme_options = {
 	"vcs_pageview_mode": 'blob',
 	"navigation_depth": 5,
 }
+pyTooling_ReadTheDocsStyle = True
 html_css_files = [
 	'css/override.css',
 ]
@@ -188,7 +189,6 @@ extensions = [
 	"sphinxcontrib.autoprogram",
 # Other extensions
 	"sphinx_design",
-	"sphinx_copybutton",
 	"sphinx_autodoc_typehints",
 	"autoapi.sphinx",
 	"pyTooling.Sphinx",
@@ -200,10 +200,11 @@ extensions = [
 # Sphinx.Ext.InterSphinx
 # ==============================================================================
 intersphinx_mapping = {
-	"python": ("https://docs.python.org/3", None),
-	"pyTool": ("https://pyTooling.github.io/pyTooling/", None),
-	"ucis":   ("https://edaa-org.github.io/pyEDAA.UCIS", None),
-	"ghdl":   ("https://ghdl.github.io/ghdl", None),
+	"python":       ("https://docs.python.org/3", None),
+	"pyTool":       ("https://pyTooling.github.io/pyTooling/", None),
+	"pyToolSphinx": ("https://pyTooling.github.io/pyTooling.Sphinx/", None),
+	"ucis":         ("https://edaa-org.github.io/pyEDAA.UCIS", None),
+	"ghdl":         ("https://ghdl.github.io/ghdl", None),
 }
 
 

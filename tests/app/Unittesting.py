@@ -32,11 +32,12 @@
 The command ``unittest``, driven through the command line: a defective option or file ends with a message and a
 non-zero exit code.
 """
-from pathlib   import Path
-from textwrap  import dedent
-from typing    import ClassVar
+from pathlib              import Path
+from textwrap             import dedent
+from typing               import ClassVar
 
-from pyTooling.Testing import ApplicationTestcase
+from pyTooling.TerminalUI import TerminalApplication
+from pyTooling.Testing    import ApplicationTestcase
 
 
 OUTPUT_DIRECTORY = Path("tests/output/AppUnittesting")
@@ -53,7 +54,7 @@ class UnittestCommand(ApplicationTestcase):
 		"""A file that is no JUnit XML: the reader's message, exit code 1."""
 		result = self.RunEntrypoint("unittest", "--input=pyTest-JUnit:README.md", timeout=60.0)
 
-		self.assertExitCode(result, 1)
+		self.assertExitCode(result, TerminalApplication.ERROR_EXIT_CODE)
 		self.assertIn("[FATAL]     XML syntax or validation error for", result.stdout)
 
 	def test_UnreadableInput_Merge(self) -> None:
@@ -66,7 +67,7 @@ class UnittestCommand(ApplicationTestcase):
 	def test_MissingFile(self) -> None:
 		result = self.RunEntrypoint("unittest", f"--input=pyTest-JUnit:{OUTPUT_DIRECTORY / 'missing.xml'}", timeout=60.0)
 
-		self.assertExitCode(result, 1)
+		self.assertExitCode(result, TerminalApplication.ERROR_EXIT_CODE)
 		self.assertIn("[FATAL]     Found 0 files for pattern", result.stdout)
 
 	def test_AbsolutePath(self) -> None:
@@ -194,5 +195,5 @@ class UnittestCommand(ApplicationTestcase):
 			"unittest", f"--merge=pyTest-JUnit:{inputFile}", "--pytest=rewrite-dunder-init", timeout=60.0
 		)
 
-		self.assertExitCode(result, 1)
+		self.assertExitCode(result, TerminalApplication.ERROR_EXIT_CODE)
 		self.assertIn("[ERROR] Testsuite already contains a testsuite with same name 'Cls'.", result.stderr)

@@ -26,6 +26,17 @@ Read by :class:`pyEDAA.Reports.Unittesting.JUnit.NextestJUnit.Document` - see
 
             xmllint --schema Nextest-JUnit.xsd --noout report.xml
 
+.. _SCHEMAS/Nextest-JUnit/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/Nextest-JUnit.xsd
+   :caption: The types of :file:`Nextest-JUnit.xsd`.
+
 .. _SCHEMAS/Nextest-JUnit/Source:
 
 Source

@@ -33,6 +33,17 @@ the standard's complex types, elements, attributes, their order, occurrences, ty
 
             xmllint --schema PyUCIS-1.0.xsd --noout coverage.xml
 
+.. _SCHEMAS/PyUCIS-1.0/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/PyUCIS-1.0.xsd
+   :caption: The types of :file:`PyUCIS-1.0.xsd`.
+
 .. _SCHEMAS/PyUCIS-1.0/Source:
 
 Source

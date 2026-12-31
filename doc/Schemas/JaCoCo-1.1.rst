@@ -31,6 +31,17 @@ or packages in a report or group, and a line without its counts.
 
             xmllint --schema JaCoCo-1.1.xsd --noout jacoco.xml
 
+.. _SCHEMAS/JaCoCo-1.1/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/JaCoCo-1.1.xsd
+   :caption: The types of :file:`JaCoCo-1.1.xsd`.
+
 .. _SCHEMAS/JaCoCo-1.1/Source:
 
 Source

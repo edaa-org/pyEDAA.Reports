@@ -32,6 +32,17 @@ coverage.py 7.12 adds them to format 3. An unknown field is rejected. Format 3 h
 
             check-jsonschema --schemafile CoveragePy-2.schema.json coverage.json
 
+.. _SCHEMAS/CoveragePy-2/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/JSONSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. jsonschema-graph:: ../../pyEDAA/Reports/Resources/CoveragePy-2.schema.json
+   :caption: The types of :file:`CoveragePy-2.schema.json`.
+
 .. _SCHEMAS/CoveragePy-2/Source:
 
 Source

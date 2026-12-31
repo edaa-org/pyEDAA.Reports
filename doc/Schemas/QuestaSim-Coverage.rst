@@ -42,6 +42,17 @@ name none. Attributes are typed: counts are non-negative integers, line numbers 
 
             xmllint --schema QuestaSim-Coverage.xsd --noout CoverageReport.xml
 
+.. _SCHEMAS/QuestaSim-Coverage/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/QuestaSim-Coverage.xsd
+   :caption: The types of :file:`QuestaSim-Coverage.xsd`.
+
 .. _SCHEMAS/QuestaSim-Coverage/Source:
 
 Source

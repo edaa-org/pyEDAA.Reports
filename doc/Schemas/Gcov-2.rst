@@ -34,6 +34,17 @@ JSON object: gcov's standard output holds one per data file, each validated on i
             gunzip --keep main.gcov.json.gz
             check-jsonschema --schemafile Gcov-2.schema.json main.gcov.json
 
+.. _SCHEMAS/Gcov-2/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/JSONSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. jsonschema-graph:: ../../pyEDAA/Reports/Resources/Gcov-2.schema.json
+   :caption: The types of :file:`Gcov-2.schema.json`.
+
 .. _SCHEMAS/Gcov-2/Source:
 
 Source

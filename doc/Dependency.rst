@@ -3,21 +3,10 @@
 Dependencies
 ############
 
-.. |img-Reports-lib-status| image:: https://img.shields.io/librariesio/release/pypi/pyEDAA.Reports
-   :alt: Libraries.io status for latest release
-   :height: 22
-   :target: https://libraries.io/github/edaa-org/pyEDAA.Reports
-.. |img-Reports-vul-status| image:: https://img.shields.io/snyk/vulnerabilities/github/edaa-org/pyEDAA.Reports
-   :alt: Snyk Vulnerabilities for GitHub Repo
-   :height: 22
-   :target: https://img.shields.io/snyk/vulnerabilities/github/edaa-org/pyEDAA.Reports
+.. shields::
+   :pypi: pyEDAA.Reports
 
-+------------------------------------------+------------------------------------------+
-| `Libraries.io <https://libraries.io/>`_  | Vulnerabilities Summary                  |
-+==========================================+==========================================+
-| |img-Reports-lib-status|                 | |img-Reports-vul-status|                 |
-+------------------------------------------+------------------------------------------+
-
+   lib-status
 
 .. hint::
 

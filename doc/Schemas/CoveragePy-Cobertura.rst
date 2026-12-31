@@ -32,6 +32,17 @@ branches never taken, ``exit`` for an exit of a function. A line's ``hits`` is `
 
             xmllint --schema CoveragePy-Cobertura.xsd --noout coverage.xml
 
+.. _SCHEMAS/CoveragePy-Cobertura/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/CoveragePy-Cobertura.xsd
+   :caption: The types of :file:`CoveragePy-Cobertura.xsd`.
+
 .. _SCHEMAS/CoveragePy-Cobertura/Source:
 
 Source

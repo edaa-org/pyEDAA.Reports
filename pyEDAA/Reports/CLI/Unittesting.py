@@ -111,7 +111,7 @@ class UnittestingHandlers(metaclass=ExtendedType, mixin=True):
 		returnCode = 0
 		if (args.input is None) and (args.merge is None):
 			self.WriteError("Either option '--input=[<Format>:]<File>' or '--merge=[<Format>:]<FilePattern>' is missing.")
-			returnCode = 3
+			returnCode = self.COMMAND_LINE_ERROR_EXIT_CODE
 
 		if returnCode != 0:
 			self.Exit(returnCode)
@@ -133,7 +133,7 @@ class UnittestingHandlers(metaclass=ExtendedType, mixin=True):
 					for note in getattr(innerEx, "__notes__", ()):
 						self.WriteErrorNote(note)
 
-				self.Exit(1)
+				self.Exit(self.ERROR_EXIT_CODE)
 
 			merged.Merge(document.ToTestsuiteSummary())
 

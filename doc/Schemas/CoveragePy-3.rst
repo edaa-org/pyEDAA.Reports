@@ -31,6 +31,17 @@ Format 2 has its own schema: :ref:`CoveragePy-2.schema.json <SCHEMAS/CoveragePy-
 
             check-jsonschema --schemafile CoveragePy-3.schema.json coverage.json
 
+.. _SCHEMAS/CoveragePy-3/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/JSONSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. jsonschema-graph:: ../../pyEDAA/Reports/Resources/CoveragePy-3.schema.json
+   :caption: The types of :file:`CoveragePy-3.schema.json`.
+
 .. _SCHEMAS/CoveragePy-3/Source:
 
 Source

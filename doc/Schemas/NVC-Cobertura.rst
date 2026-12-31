@@ -32,6 +32,17 @@ seconds. A line's ``condition-coverage`` and its condition's ``coverage`` are ``
 
             xmllint --schema NVC-Cobertura.xsd --noout coverage.xml
 
+.. _SCHEMAS/NVC-Cobertura/Diagram:
+
+Diagram
+*******
+
+Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
+a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
+
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/NVC-Cobertura.xsd
+   :caption: The types of :file:`NVC-Cobertura.xsd`.
+
 .. _SCHEMAS/NVC-Cobertura/Source:
 
 Source

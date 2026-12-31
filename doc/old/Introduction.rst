@@ -13,7 +13,7 @@ and/or `Grafana <https://grafana.com/>`__) from software testing/verification, r
 scratch. By the same token, we would like to use coverage and test report formats which are compatible with the existing
 open source ecosystem used by software people.
 
-.. figure:: _static/overview.png
+.. figure:: ../_static/overview.png
   :alt: Open Source Verification Report
   :align: center
 

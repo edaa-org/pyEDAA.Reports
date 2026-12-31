@@ -1,7 +1,9 @@
-.. image:: _static/logo.svg
-   :height: 90 px
-   :align: center
-   :target: https://GitHub.com/edaa-org/pyEDAA.Reports
+.. only:: html
+
+   .. image:: _static/logo.svg
+      :height: 90 px
+      :align: center
+      :target: https://GitHub.com/edaa-org/pyEDAA.Reports
 
 .. raw:: html
 
