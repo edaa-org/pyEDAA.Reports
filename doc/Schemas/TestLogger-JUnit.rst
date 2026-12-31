@@ -34,10 +34,8 @@ Diagram
 Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
 a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
 
-.. pytooling:zoom-box::
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/TestLogger-JUnit.xsd
    :caption: The types of :file:`TestLogger-JUnit.xsd`.
-
-   .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/TestLogger-JUnit.xsd
 
 .. _SCHEMAS/TestLogger-JUnit/Source:
 

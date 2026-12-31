@@ -41,10 +41,8 @@ Diagram
 Every type is a box, and an edge leads from a row to the type it refers to; see :external+pyToolSphinx:ref:`how to read
 a box <DIR/XMLSchemaGraph/Box>`. The buttons zoom and move the diagram.
 
-.. pytooling:zoom-box::
+.. xmlschema-graph:: ../../pyEDAA/Reports/Resources/PyUCIS-1.0.xsd
    :caption: The types of :file:`PyUCIS-1.0.xsd`.
-
-   .. xmlschema-graph:: ../../pyEDAA/Reports/Resources/PyUCIS-1.0.xsd
 
 .. _SCHEMAS/PyUCIS-1.0/Source:
 

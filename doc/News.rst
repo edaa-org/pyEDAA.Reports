@@ -19,7 +19,7 @@ Version 1.x (2026)
    .. rubric:: Documentation
 
    * Each :ref:`schema <SCHEMAS>` pyEDAA.Reports ships has a diagram of its types, drawn from the schema by
-     pyTooling.Sphinx 1.4 and zoomable in the page.
+     pyTooling.Sphinx 1.6 and zoomable in the page. The coverage reports use the full width of the page.
 
 .. topic:: :gh:`v1.1.0 - 18.12.2026 <edaa-org/pyEDAA.Reports/releases/v1.1.0>`
 
